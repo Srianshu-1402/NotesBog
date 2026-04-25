@@ -1,15 +1,17 @@
+import type { Product, SiteSettings } from './types';
 
-import type { Product, Category } from './types';
-
-export const CATEGORIES: Category[] = ['All', 'Notebooks', 'Pens', 'Markers', 'Files'];
-
-export const BUSINESS_CONTACT = {
+export const DEFAULT_SETTINGS: SiteSettings = {
+    siteName: 'NotesBog Wholesale',
+    heroTitle: 'Bulk stationery made simple',
+    heroDescription: 'Manage products, pricing, and business contact details from one place.',
+    businessContact: {
     phone: '1234567890',
     whatsApp: '1234567890',
     email: 'sales@notesbog.com',
+    },
 };
 
-export const PRODUCTS: Product[] = [
+export const DEFAULT_PRODUCTS: Product[] = [
   {
     sku: 'NB-001',
     name: 'Classic Spiral Notebook',

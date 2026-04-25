@@ -1,5 +1,4 @@
-
-export type Category = 'All' | 'Notebooks' | 'Pens' | 'Markers' | 'Files';
+export type Category = string;
 
 export interface Product {
   sku: string;
@@ -15,4 +14,17 @@ export interface Product {
 export interface CartItem {
   product: Product;
   quantity: number;
+}
+
+export interface BusinessContact {
+  phone: string;
+  whatsApp: string;
+  email: string;
+}
+
+export interface SiteSettings {
+  siteName: string;
+  heroTitle: string;
+  heroDescription: string;
+  businessContact: BusinessContact;
 }

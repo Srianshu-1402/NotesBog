@@ -7,12 +7,14 @@ import { OrderCart } from './components/OrderCart';
 import { CallToAction } from './components/CallToAction';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { OrderFormModal } from './components/OrderFormModal';
-import { CATEGORIES, BUSINESS_CONTACT } from './constants';
 import * as api from './api';
-import type { Product, CartItem, Category } from './types';
+import { DEFAULT_SETTINGS } from './constants';
+import type { Product, CartItem, Category, SiteSettings } from './types';
 
 function App() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>(['All']);
+  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
   const [isLoading, setIsLoading] = useState(true);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [activeCategory, setActiveCategory] = useState<Category>('All');
@@ -23,10 +25,15 @@ function App() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const fetchedProducts = await api.getProducts();
-        setProducts(fetchedProducts);
+        const [catalog, fetchedSettings] = await Promise.all([
+          api.getCatalog(),
+          api.getSettings(),
+        ]);
+        setProducts(catalog.products);
+        setCategories(['All', ...catalog.categories]);
+        setSettings(fetchedSettings);
       } catch (error) {
-        console.error("Failed to fetch products:", error);
+        console.error("Failed to fetch catalog:", error);
       } finally {
         setIsLoading(false);
       }
@@ -97,7 +104,7 @@ function App() {
       <Header />
       <main className="container mx-auto px-4 py-8 pb-32">
         <CategoryFilter
-          categories={CATEGORIES}
+          categories={categories}
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
         />
@@ -109,7 +116,10 @@ function App() {
         />
       </main>
 
-      <CallToAction phoneNumber={BUSINESS_CONTACT.phone} whatsAppNumber={BUSINESS_CONTACT.whatsApp} />
+      <CallToAction
+        phoneNumber={settings.businessContact.phone}
+        whatsAppNumber={settings.businessContact.whatsApp}
+      />
       
       <OrderCart
         cart={cart}
